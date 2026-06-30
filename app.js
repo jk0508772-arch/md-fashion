@@ -9,7 +9,8 @@ const { setLocals } = require('./middleware/auth');
 
 const app = express();
 
-connectDB();
+// Connect to MongoDB (non-blocking — won't crash serverless on failure)
+connectDB().catch(err => console.error('DB init error:', err.message));
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -23,7 +24,10 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'mdshop-secret-2024',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }
+  cookie: {
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+    secure: process.env.NODE_ENV === 'production'
+  }
 }));
 
 app.use(flash());
@@ -45,9 +49,13 @@ app.use((err, req, res, next) => {
   res.status(500).render('404', { title: 'Server Error', page: 'error' });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`\n🛍️  MD Shop running at http://localhost:${PORT}`);
-  console.log(`📦 Admin panel: http://localhost:${PORT}/admin`);
-  console.log(`🌱 Run 'npm run seed' to populate the database\n`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`\n🛍️  MD Shop running at http://localhost:${PORT}`);
+    console.log(`📦 Admin panel: http://localhost:${PORT}/admin`);
+    console.log(`🌱 Run 'npm run seed' to populate the database\n`);
+  });
+}
+
+module.exports = app;
