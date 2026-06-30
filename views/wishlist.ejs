@@ -1,0 +1,33 @@
+<%- include('partials/head', {title}) %>
+<%- include('partials/navbar') %>
+
+<div class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>My Wishlist</h1>
+    <nav class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right"></i> <span>Wishlist</span></nav>
+  </div>
+</div>
+
+<section class="wishlist-section section-padding">
+  <div class="container">
+    <% if (products.length === 0) { %>
+      <div class="empty-state">
+        <i class="fas fa-heart"></i>
+        <h3>Your wishlist is empty</h3>
+        <p>Save your favorite bags here and come back to them anytime.</p>
+        <a href="/shop" class="btn btn-gold">Explore Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+    <% } else { %>
+      <div class="section-header">
+        <h2><%= products.length %> Saved Item<%= products.length !== 1 ? 's' : '' %></h2>
+      </div>
+      <div class="products-grid">
+        <% products.forEach(product => { %>
+          <%- include('partials/product-card', { product }) %>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

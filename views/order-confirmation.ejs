@@ -1,0 +1,74 @@
+<%- include('partials/head', {title}) %>
+<%- include('partials/navbar') %>
+
+<section class="confirmation-section section-padding">
+  <div class="container">
+    <div class="confirmation-card">
+      <div class="confirm-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h1>Order Confirmed!</h1>
+      <p class="confirm-subtitle">Thank you for your purchase. We've received your order and will process it shortly.</p>
+
+      <div class="order-id-badge">
+        Order ID: <strong>#<%= order._id.toString().slice(-8).toUpperCase() %></strong>
+      </div>
+
+      <div class="confirm-details">
+        <div class="confirm-row">
+          <div class="confirm-block">
+            <h4><i class="fas fa-map-marker-alt"></i> Delivery Address</h4>
+            <p>
+              <%= order.shippingAddress.fullName %><br>
+              <%= order.shippingAddress.address %><br>
+              <%= order.shippingAddress.city %>, <%= order.shippingAddress.postalCode %><br>
+              <%= order.shippingAddress.country %>
+            </p>
+          </div>
+          <div class="confirm-block">
+            <h4><i class="fas fa-credit-card"></i> Payment Method</h4>
+            <p><%= order.paymentMethod %></p>
+            <h4 style="margin-top:1rem"><i class="fas fa-truck"></i> Status</h4>
+            <span class="status-badge status-<%= order.orderStatus %>"><%= order.orderStatus.charAt(0).toUpperCase() + order.orderStatus.slice(1) %></span>
+          </div>
+        </div>
+
+        <div class="order-items-list">
+          <h4>Items Ordered</h4>
+          <% order.orderItems.forEach(item => { %>
+            <div class="confirm-item">
+              <img src="<%= item.image || '' %>" alt="<%= item.name %>">
+              <div>
+                <strong><%= item.name %></strong>
+                <span>Qty: <%= item.quantity %> × Rs. <%= item.price.toLocaleString() %></span>
+              </div>
+              <span>Rs. <%= (item.price * item.quantity).toLocaleString() %></span>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="confirm-totals">
+          <div class="summary-row"><span>Subtotal</span><span>Rs. <%= order.itemsPrice.toLocaleString() %></span></div>
+          <div class="summary-row"><span>Shipping</span><span><%= order.shippingPrice === 0 ? 'Free' : `Rs. ${order.shippingPrice}` %></span></div>
+          <div class="summary-row"><span>Tax</span><span>Rs. <%= order.taxPrice %></span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row summary-total"><span>Total</span><span>Rs. <%= order.totalPrice.toLocaleString() %></span></div>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <a href="/shop" class="btn btn-gold">Continue Shopping <i class="fas fa-shopping-bag"></i></a>
+        <% if (currentUser) { %>
+          <a href="/orders/my-orders" class="btn btn-outline">View My Orders</a>
+        <% } %>
+      </div>
+
+      <p class="confirm-note">
+        <i class="fas fa-info-circle"></i>
+        A confirmation will be shared with you. For queries call <strong>+92 300 0000000</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

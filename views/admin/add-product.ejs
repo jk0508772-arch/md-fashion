@@ -1,0 +1,101 @@
+<%- include('../partials/head', {title}) %>
+<%- include('../partials/navbar') %>
+
+<section class="admin-section section-padding">
+  <div class="container" style="max-width:800px">
+    <div class="admin-header">
+      <h2><i class="fas fa-<%= product ? 'edit' : 'plus-circle' %>"></i> <%= product ? 'Edit Product' : 'Add New Product' %></h2>
+      <div class="admin-nav">
+        <a href="/admin" class="admin-nav-link">Dashboard</a>
+        <a href="/admin/products" class="admin-nav-link active">Products</a>
+        <a href="/admin/orders" class="admin-nav-link">Orders</a>
+      </div>
+    </div>
+
+    <div class="admin-form-card">
+      <form action="/admin/products/<%= product ? `edit/${product._id}` : 'add' %>" method="POST" class="admin-form">
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Product Name *</label>
+            <input type="text" name="name" required value="<%= product ? product.name : '' %>">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea name="description" rows="4" required><%= product ? product.description : '' %></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Original Price (Rs.) *</label>
+            <input type="number" name="price" step="0.01" required value="<%= product ? product.price : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Discount Price (Rs.)</label>
+            <input type="number" name="discountPrice" step="0.01" value="<%= product && product.discountPrice ? product.discountPrice : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category *</label>
+            <select name="category" required>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat %>" <%= product && product.category === cat ? 'selected' : '' %>><%= cat %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" name="stock" min="0" value="<%= product ? product.stock : 10 %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Color</label>
+            <input type="text" name="color" value="<%= product ? product.color || '' : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Material</label>
+            <input type="text" name="material" value="<%= product ? product.material || '' : '' %>">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URLs (one per line)</label>
+          <textarea name="images" rows="4" placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg"><%= product ? product.images.join('\n') : '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Tags (comma separated)</label>
+          <input type="text" name="tags" placeholder="leather, tote, classic" value="<%= product ? product.tags.join(', ') : '' %>">
+        </div>
+        <div class="form-group">
+          <label>Product Labels</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label">
+              <input type="checkbox" name="featured" value="true" <%= product && product.featured ? 'checked' : '' %>>
+              <span>Featured</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="trending" value="true" <%= product && product.trending ? 'checked' : '' %>>
+              <span>Trending</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="bestSeller" value="true" <%= product && product.bestSeller ? 'checked' : '' %>>
+              <span>Best Seller</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="newArrival" value="true" <%= product && product.newArrival ? 'checked' : '' %>>
+              <span>New Arrival</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a href="/admin/products" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-gold">
+            <i class="fas fa-save"></i> <%= product ? 'Update Product' : 'Add Product' %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

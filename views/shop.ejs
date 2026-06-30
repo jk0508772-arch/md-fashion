@@ -1,0 +1,127 @@
+<%- include('partials/head', {title}) %>
+<%- include('partials/navbar') %>
+
+<div class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1><% if (searchQuery) { %>Search: "<%= searchQuery %>"<% } else if (currentCategory !== 'all') { %><%= currentCategory %><% } else { %>All Products<% } %></h1>
+    <nav class="breadcrumb">
+      <a href="/">Home</a> <i class="fas fa-chevron-right"></i>
+      <a href="/shop">Shop</a>
+      <% if (currentCategory !== 'all') { %><i class="fas fa-chevron-right"></i> <span><%= currentCategory %></span><% } %>
+    </nav>
+  </div>
+</div>
+
+<section class="shop-section section-padding">
+  <div class="container">
+    <div class="shop-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="shop-sidebar" id="shopSidebar">
+        <div class="sidebar-header">
+          <h3>Filters</h3>
+          <a href="/shop" class="clear-filters">Clear All</a>
+        </div>
+
+        <form action="/shop" method="GET" id="filterForm">
+          <% if (searchQuery) { %><input type="hidden" name="q" value="<%= searchQuery %>"><% } %>
+
+          <div class="filter-group">
+            <h4>Categories</h4>
+            <ul class="filter-list">
+              <li>
+                <a href="/shop" class="<%= currentCategory === 'all' ? 'active' : '' %>">
+                  All Products
+                </a>
+              </li>
+              <% categories.forEach(cat => { %>
+                <li>
+                  <a href="/shop?category=<%= encodeURIComponent(cat) %><% if(searchQuery) { %>&q=<%= searchQuery %><% } %>"
+                     class="<%= currentCategory === cat ? 'active' : '' %>">
+                    <%= cat %>
+                  </a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <div class="price-inputs">
+              <input type="number" name="minPrice" placeholder="Min Rs." value="<%= minPrice %>" min="0">
+              <span>—</span>
+              <input type="number" name="maxPrice" placeholder="Max Rs." value="<%= maxPrice %>" min="0">
+            </div>
+            <button type="submit" class="btn btn-dark btn-sm">Apply</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Sort By</h4>
+            <select name="sort" onchange="this.form.submit()" class="filter-select">
+              <option value="newest" <%= currentSort === 'newest' ? 'selected' : '' %>>Newest First</option>
+              <option value="popular" <%= currentSort === 'popular' ? 'selected' : '' %>>Most Popular</option>
+              <option value="rating" <%= currentSort === 'rating' ? 'selected' : '' %>>Top Rated</option>
+              <option value="price-asc" <%= currentSort === 'price-asc' ? 'selected' : '' %>>Price: Low to High</option>
+              <option value="price-desc" <%= currentSort === 'price-desc' ? 'selected' : '' %>>Price: High to Low</option>
+            </select>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Products Area -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <p class="results-count"><strong><%= total %></strong> products found</p>
+          <div class="toolbar-right">
+            <button class="filter-toggle-btn" id="filterToggle">
+              <i class="fas fa-sliders-h"></i> Filters
+            </button>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+              <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <% if (products.length === 0) { %>
+          <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or search terms</p>
+            <a href="/shop" class="btn btn-dark">Browse All Products</a>
+          </div>
+        <% } else { %>
+          <div class="products-grid" id="productsGrid">
+            <% products.forEach(product => { %>
+              <%- include('partials/product-card', { product }) %>
+            <% }) %>
+          </div>
+
+          <!-- Pagination -->
+          <% if (totalPages > 1) { %>
+            <div class="pagination">
+              <% if (currentPage > 1) { %>
+                <a href="/shop?page=<%= currentPage - 1 %>&category=<%= currentCategory %>&sort=<%= currentSort %>&minPrice=<%= minPrice %>&maxPrice=<%= maxPrice %>&q=<%= searchQuery %>" class="page-btn">
+                  <i class="fas fa-chevron-left"></i>
+                </a>
+              <% } %>
+              <% for(let i = 1; i <= totalPages; i++) { %>
+                <a href="/shop?page=<%= i %>&category=<%= currentCategory %>&sort=<%= currentSort %>&minPrice=<%= minPrice %>&maxPrice=<%= maxPrice %>&q=<%= searchQuery %>"
+                   class="page-btn <%= i === currentPage ? 'active' : '' %>">
+                  <%= i %>
+                </a>
+              <% } %>
+              <% if (currentPage < totalPages) { %>
+                <a href="/shop?page=<%= currentPage + 1 %>&category=<%= currentCategory %>&sort=<%= currentSort %>&minPrice=<%= minPrice %>&maxPrice=<%= maxPrice %>&q=<%= searchQuery %>" class="page-btn">
+                  <i class="fas fa-chevron-right"></i>
+                </a>
+              <% } %>
+            </div>
+          <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

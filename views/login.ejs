@@ -1,0 +1,71 @@
+<%- include('partials/head', {title}) %>
+<%- include('partials/navbar') %>
+
+<section class="auth-section">
+  <div class="auth-grid">
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1547496502-affa22d38842?w=800&q=80" alt="MD Shop">
+      <div class="auth-visual-overlay">
+        <div class="auth-brand">
+          <h2><span>MD</span> Shop</h2>
+          <p>Your luxury bag destination</p>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-form-inner">
+        <a href="/" class="auth-logo"><span>MD</span> Shop</a>
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to your account to continue</p>
+
+        <form action="/auth/login" method="POST" class="auth-form">
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-icon">
+              <i class="fas fa-envelope"></i>
+              <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon">
+              <i class="fas fa-lock"></i>
+              <input type="password" name="password" placeholder="Enter your password" required id="passwordInput">
+              <button type="button" class="toggle-pwd" onclick="togglePassword()">
+                <i class="far fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg btn-block">
+            Sign In <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="/auth/register">Sign Up Free</a></p>
+
+        <div class="auth-divider"><span>or</span></div>
+        <div class="demo-accounts">
+          <p><strong>Demo Accounts:</strong></p>
+          <p>Admin: <code>admin@mdshop.com</code> / <code>admin123</code></p>
+          <p>User: <code>user@mdshop.com</code> / <code>user123</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function togglePassword() {
+  const input = document.getElementById('passwordInput');
+  const icon = document.getElementById('eyeIcon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'far fa-eye-slash';
+  } else {
+    input.type = 'password';
+    icon.className = 'far fa-eye';
+  }
+}
+</script>
+
+<%- include('partials/footer') %>

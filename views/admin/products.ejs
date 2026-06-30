@@ -1,0 +1,59 @@
+<%- include('../partials/head', {title}) %>
+<%- include('../partials/navbar') %>
+
+<section class="admin-section section-padding">
+  <div class="container">
+    <div class="admin-header">
+      <h2><i class="fas fa-boxes"></i> Manage Products</h2>
+      <div class="admin-nav">
+        <a href="/admin" class="admin-nav-link">Dashboard</a>
+        <a href="/admin/products" class="admin-nav-link active">Products</a>
+        <a href="/admin/orders" class="admin-nav-link">Orders</a>
+        <a href="/admin/products/add" class="btn btn-gold btn-sm">+ Add Product</a>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(product => { %>
+            <tr>
+              <td><img src="<%= product.images[0] || '' %>" alt="<%= product.name %>" style="width:60px;height:60px;object-fit:cover;border-radius:8px;"></td>
+              <td><strong><%= product.name %></strong></td>
+              <td><span class="cat-chip"><%= product.category %></span></td>
+              <td>
+                <% if (product.discountPrice) { %>
+                  <del style="color:#999">Rs. <%= product.price %></del><br>
+                  <strong style="color:var(--gold)">Rs. <%= product.discountPrice %></strong>
+                <% } else { %>
+                  Rs. <%= product.price %>
+                <% } %>
+              </td>
+              <td><span class="<%= product.stock < 5 ? 'low-stock' : '' %>"><%= product.stock %></span></td>
+              <td>
+                <% if (product.featured) { %><span class="badge-chip">Featured</span><% } %>
+                <% if (product.trending) { %><span class="badge-chip">Trending</span><% } %>
+                <% if (product.bestSeller) { %><span class="badge-chip">Best Seller</span><% } %>
+                <% if (product.newArrival) { %><span class="badge-chip">New</span><% } %>
+              </td>
+              <td>
+                <a href="/admin/products/edit/<%= product._id %>" class="btn btn-sm btn-outline">Edit</a>
+                <form action="/admin/products/delete/<%= product._id %>" method="POST" style="display:inline"
+                      onsubmit="return confirm('Delete this product?')">
+                  <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

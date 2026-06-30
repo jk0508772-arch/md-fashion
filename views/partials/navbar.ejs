@@ -1,0 +1,78 @@
+<header class="site-header" id="siteHeader">
+  <div class="announcement-bar">
+    <p><i class="fas fa-truck"></i> Free Shipping on Orders Over Rs. 5,000 &nbsp;|&nbsp; <i class="fas fa-phone"></i> +92 300 0000000</p>
+  </div>
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a></li>
+        <li class="has-dropdown">
+          <a href="/shop" class="<%= page === 'shop' ? 'active' : '' %>">Shop <i class="fas fa-chevron-down"></i></a>
+          <ul class="dropdown">
+            <li><a href="/shop">All Products</a></li>
+            <li><a href="/shop?category=Handbags">Handbags</a></li>
+            <li><a href="/shop?category=Shoulder+Bags">Shoulder Bags</a></li>
+            <li><a href="/shop?category=Clutches">Clutches</a></li>
+            <li><a href="/shop?category=Tote+Bags">Tote Bags</a></li>
+            <li><a href="/shop?category=Crossbody">Crossbody</a></li>
+            <li><a href="/shop?category=Mini+Bags">Mini Bags</a></li>
+          </ul>
+        </li>
+        <li><a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About</a></li>
+        <li><a href="/contact" class="<%= page === 'contact' ? 'active' : '' %>">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-logo">
+      <a href="/"><span class="logo-md">MD</span><span class="logo-shop"> Shop</span></a>
+    </div>
+
+    <div class="nav-icons">
+      <button class="icon-btn search-toggle" id="searchToggle" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <a href="/wishlist" class="icon-btn" aria-label="Wishlist">
+        <i class="fas fa-heart"></i>
+        <% if (wishlistCount > 0) { %><span class="badge"><%= wishlistCount %></span><% } %>
+      </a>
+      <a href="/cart" class="icon-btn" aria-label="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <% if (cartCount > 0) { %><span class="badge"><%= cartCount %></span><% } %>
+      </a>
+      <div class="user-dropdown">
+        <button class="icon-btn" aria-label="Account">
+          <i class="fas fa-user"></i>
+        </button>
+        <div class="user-menu">
+          <% if (currentUser) { %>
+            <p class="user-name">Hi, <%= currentUser.name.split(' ')[0] %>!</p>
+            <% if (currentUser.isAdmin) { %>
+              <a href="/admin"><i class="fas fa-cog"></i> Admin Panel</a>
+            <% } %>
+            <a href="/orders/my-orders"><i class="fas fa-box"></i> My Orders</a>
+            <a href="/wishlist"><i class="fas fa-heart"></i> Wishlist</a>
+            <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          <% } else { %>
+            <a href="/auth/login"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="/auth/register"><i class="fas fa-user-plus"></i> Sign Up</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <form action="/shop" method="GET">
+        <input type="text" name="q" placeholder="Search for bags, styles, colors..." autofocus>
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+      <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+</header>
+
+<%- include('messages') %>

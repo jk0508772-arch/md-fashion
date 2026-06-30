@@ -1,0 +1,55 @@
+<div class="product-card">
+  <div class="product-img-wrap">
+    <a href="/product/<%= product._id %>">
+      <img
+        src="<%= product.images[0] || 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80' %>"
+        alt="<%= product.name %>"
+        loading="lazy"
+      >
+      <% if (product.images[1]) { %>
+        <img class="product-img-hover" src="<%= product.images[1] %>" alt="<%= product.name %> alternate">
+      <% } %>
+    </a>
+    <% if (product.newArrival) { %><span class="product-badge badge-new">New</span><% } %>
+    <% if (product.discountPrice) { %><span class="product-badge badge-sale">Sale</span><% } %>
+    <% if (product.bestSeller) { %><span class="product-badge badge-hot">Best Seller</span><% } %>
+    <div class="product-actions">
+      <form action="/wishlist/toggle/<%= product._id %>" method="POST">
+        <button type="submit" class="action-btn wishlist-btn" title="Add to Wishlist">
+          <i class="fas fa-heart"></i>
+        </button>
+      </form>
+      <a href="/product/<%= product._id %>" class="action-btn view-btn" title="Quick View">
+        <i class="fas fa-eye"></i>
+      </a>
+    </div>
+    <div class="product-cart-overlay">
+      <form action="/cart/add/<%= product._id %>" method="POST">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn-add-cart">
+          <i class="fas fa-shopping-bag"></i> Add to Cart
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="product-info">
+    <span class="product-category"><%= product.category %></span>
+    <h3 class="product-name"><a href="/product/<%= product._id %>"><%= product.name %></a></h3>
+    <div class="product-rating">
+      <% const stars = Math.round(product.ratings); %>
+      <% for(let i = 1; i <= 5; i++) { %>
+        <i class="fas fa-star <%= i <= stars ? 'filled' : '' %>"></i>
+      <% } %>
+      <span class="rating-count">(<%= product.numReviews %>)</span>
+    </div>
+    <div class="product-price">
+      <% if (product.discountPrice) { %>
+        <span class="price-current">Rs. <%= product.discountPrice.toLocaleString() %></span>
+        <span class="price-original">Rs. <%= product.price.toLocaleString() %></span>
+        <span class="price-discount">-<%= product.discountPercent %>%</span>
+      <% } else { %>
+        <span class="price-current">Rs. <%= product.price.toLocaleString() %></span>
+      <% } %>
+    </div>
+  </div>
+</div>

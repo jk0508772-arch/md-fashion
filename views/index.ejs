@@ -1,0 +1,217 @@
+<%- include('partials/head', {title}) %>
+<%- include('partials/navbar') %>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image: linear-gradient(135deg, rgba(28,28,30,0.7) 0%, rgba(28,28,30,0.3) 100%), url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1600&q=80')">
+      <div class="hero-content animate-fade-up">
+        <span class="hero-tag">New Season Collection</span>
+        <h1>Discover<br><em>Elegance</em></h1>
+        <p>Luxury bags crafted for the modern woman<br>who never compromises on style.</p>
+        <div class="hero-btns">
+          <a href="/shop" class="btn btn-gold">Shop Now <i class="fas fa-arrow-right"></i></a>
+          <a href="/about" class="btn btn-outline-white">Our Story</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Trust Badges -->
+<section class="trust-badges">
+  <div class="container">
+    <div class="badges-grid">
+      <div class="badge-item">
+        <i class="fas fa-truck"></i>
+        <div>
+          <strong>Free Shipping</strong>
+          <span>On orders over Rs. 5,000</span>
+        </div>
+      </div>
+      <div class="badge-item">
+        <i class="fas fa-undo"></i>
+        <div>
+          <strong>Easy Returns</strong>
+          <span>30-day return policy</span>
+        </div>
+      </div>
+      <div class="badge-item">
+        <i class="fas fa-shield-alt"></i>
+        <div>
+          <strong>Secure Payment</strong>
+          <span>100% safe transactions</span>
+        </div>
+      </div>
+      <div class="badge-item">
+        <i class="fas fa-award"></i>
+        <div>
+          <strong>Premium Quality</strong>
+          <span>Handpicked collections</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Browse By Style</span>
+      <h2 class="section-title">Shop Our <em>Collections</em></h2>
+    </div>
+    <div class="categories-grid">
+      <a href="/shop?category=Handbags" class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&q=80')"></div>
+        <div class="category-overlay">
+          <h3>Handbags</h3>
+          <span>View Collection <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="/shop?category=Shoulder+Bags" class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=80')"></div>
+        <div class="category-overlay">
+          <h3>Shoulder Bags</h3>
+          <span>View Collection <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="/shop?category=Clutches" class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80')"></div>
+        <div class="category-overlay">
+          <h3>Clutches</h3>
+          <span>View Collection <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="/shop?category=Tote+Bags" class="category-card">
+        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=80')"></div>
+        <div class="category-overlay">
+          <h3>Tote Bags</h3>
+          <span>View Collection <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Trending Now -->
+<% if (trending && trending.length > 0) { %>
+<section class="products-section section-padding bg-cream">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Hot Right Now</span>
+      <h2 class="section-title">Trending <em>Now</em></h2>
+      <a href="/shop?sort=popular" class="section-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <% trending.forEach(product => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Promo Banner -->
+<section class="promo-banner">
+  <div class="promo-content">
+    <span class="promo-tag">Limited Time Offer</span>
+    <h2>Up to <strong>30% Off</strong><br>on Selected Bags</h2>
+    <p>Discover hand-crafted luxury at unbeatable prices. Our seasonal sale ends soon!</p>
+    <a href="/shop" class="btn btn-gold">Shop the Sale <i class="fas fa-fire"></i></a>
+  </div>
+</section>
+
+<!-- Best Sellers -->
+<% if (bestSellers && bestSellers.length > 0) { %>
+<section class="products-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Customer Favorites</span>
+      <h2 class="section-title">Best <em>Sellers</em></h2>
+      <a href="/shop?sort=popular" class="section-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <% bestSellers.forEach(product => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Brand Story -->
+<section class="brand-story section-padding">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-images">
+        <img src="https://images.unsplash.com/photo-1547496502-affa22d38842?w=500&q=80" alt="Our Story" class="story-img-main">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80" alt="Craftsmanship" class="story-img-small">
+      </div>
+      <div class="story-content">
+        <span class="section-tag">Our Story</span>
+        <h2>Crafted with <em>Passion</em>,<br>Worn with Pride</h2>
+        <p>At MD Shop, we believe every woman deserves to carry something beautiful. Our collection features carefully curated bags from the finest artisans, blending timeless elegance with modern sensibility.</p>
+        <p>From the boardroom to brunch, from evenings out to everyday adventures — we have the perfect bag for every moment of your life.</p>
+        <div class="story-stats">
+          <div class="stat"><strong>500+</strong><span>Designs</span></div>
+          <div class="stat"><strong>10K+</strong><span>Happy Customers</span></div>
+          <div class="stat"><strong>5★</strong><span>Avg. Rating</span></div>
+        </div>
+        <a href="/about" class="btn btn-dark">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals -->
+<% if (newArrivals && newArrivals.length > 0) { %>
+<section class="products-section section-padding bg-cream">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Just Dropped</span>
+      <h2 class="section-title">New <em>Arrivals</em></h2>
+      <a href="/shop?sort=newest" class="section-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <% newArrivals.forEach(product => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Features Strip -->
+<section class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <i class="fas fa-leaf"></i>
+        <h4>Sustainable</h4>
+        <p>Eco-conscious materials & ethical sourcing</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-gem"></i>
+        <h4>Premium Quality</h4>
+        <p>Only the finest leathers & fabrics</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-palette"></i>
+        <h4>Exclusive Designs</h4>
+        <p>Limited edition, artisan-crafted pieces</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-headset"></i>
+        <h4>24/7 Support</h4>
+        <p>Always here when you need us</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
